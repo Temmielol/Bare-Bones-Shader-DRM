@@ -61,7 +61,7 @@ The shader only exists in memory, so after you restart Unity you press Apply aga
 
 Change the key in `allowlist.json` to something else and press Apply. The server reads the file on every request, so you do not need to restart it.
 
-<img width="486" height="113" alt="The warning shown when the access key is not on the allow list" src="https://github.com/user-attachments/assets/8b5eb459-858f-435f-ac11-fe5b1d057567" />
+<img width="899" height="503" alt="img3" src="https://github.com/user-attachments/assets/576e2df4-ba10-494a-b310-8e065d261ecc" />
 
 ### Tying a key to one machine
 

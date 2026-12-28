@@ -96,6 +96,12 @@ This is meant to be a bare repo that shows the idea behind asset DRM. C# is the 
 
 For a published product I would recommend putting everything you can into C++ or onto the server. In a perfect world, everything would be very hard to even look through.
 
+## Why the allow list is a JSON file
+
+A real version would keep its keys in a database. This one uses a plain JSON file because it keeps the demo small. You can open it, read it and change a key by hand. There is nothing to install or set up, and the server stays on the Go standard library.
+
+If you build your own DRM from this example, use a real database for your keys, not my JSON file. The file is only here to keep the example easy to follow. With real users, keys get added and removed while the server is running and you want a record of who asked for what. A file you edit by hand does not hold up for that.
+
 ## Why you need layers
 
 Good DRM is like an ogre. It has layers.
@@ -108,12 +114,6 @@ Every layer also costs something. It is one more thing that can break for a payi
 
 This repo is only the bottom layer. What you put on top of it is up to you.
 
-## Why the allow list is a JSON file
-
-A real version would keep its keys in a database. This one uses a plain JSON file because it keeps the demo small. You can open it, read it and change a key by hand. There is nothing to install or set up, and the server stays on the Go standard library.
-
-If you build your own DRM from this example, use a real database for your keys, not my JSON file. The file is only here to keep the example easy to follow. With real users, keys get added and removed while the server is running and you want a record of who asked for what. A file you edit by hand does not hold up for that.
-
 ## What no DRM can do
 
 The graphics card has to run the shader, so a compiled version of it is always in the final build, and compiled code can be turned back into something readable. The goal is to make taking the shader cost more time than it is worth. Making it impossible is not on the table.
@@ -124,4 +124,4 @@ This is a demo and a proof of concept. It is here to learn from. Do not use it a
 
 ## License
 
-CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0 International). You can use, share and change this as long as you give credit and do not use it commercially.
+CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0 International). You can use, share and change this as long as you give credit and do not use it commercially. The full text is in the LICENSE file.

@@ -88,7 +88,7 @@ func TestRefusalsNeverCarryTheSource(t *testing.T) {
 		if code != c.code || out.OK || out.Source != "" || out.Reason == "" {
 			t.Errorf("%s: got %d %+v", c.name, code, out)
 		}
-		if strings.Contains(raw, "Test/Demo") || strings.Contains(raw, "not a shader") {
+		if strings.Contains(raw, "Temmie/DemoDRM") || strings.Contains(raw, "not a shader") {
 			t.Errorf("%s: reply leaks file content: %q", c.name, raw)
 		}
 	}

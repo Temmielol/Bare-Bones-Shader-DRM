@@ -1,6 +1,12 @@
+<img width="831" height="507" alt="DRMIMG1" src="https://github.com/user-attachments/assets/3c8737c0-e50d-4ca9-b9da-8bb19a0a03fe" />
+
+<img width="486" height="113" alt="DRM2" src="https://github.com/user-attachments/assets/8b5eb459-858f-435f-ac11-fe5b1d057567" />
+
 # Bare Bones Shader DRM
 
 A very simple DRM for Unity shaders. It is a Go server and a C# editor script.
+
+<!-- PICTURE 1: the Tools > Shader DRM window next to a material showing the shader -->
 
 The shader is not in the package you give people. It stays on the server. Go makes the decisions, and C# only does what the server allowed, using the source the server sent.
 
@@ -58,6 +64,8 @@ The shader only exists in memory, so after you restart Unity you press Apply aga
 ### Trying a refusal
 
 Change the key in `allowlist.json` to something else and press Apply. The server reads the file on every request, so you do not need to restart it.
+
+<!-- PICTURE 2: the window showing the "This access key is not on the allow list." warning -->
 
 ### Tying a key to one machine
 

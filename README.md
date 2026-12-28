@@ -55,4 +55,77 @@ The allow list in `allowlist.json` already has one access key in it, `Thisisakey
 3. Check the server address and the access key. They start as `http://localhost:8080` and `Thisisakey`, which is right if the server is on the same machine and you have not changed the key.
 4. Pick a material and press Apply.
 
-The
+The shader only exists in memory, so after you restart Unity you press Apply again.
+
+### Trying a refusal
+
+Change the key in `allowlist.json` to something else and press Apply. The server reads the file on every request, so you do not need to restart it.
+
+<img width="486" height="113" alt="The warning shown when the access key is not on the allow list" src="https://github.com/user-attachments/assets/8b5eb459-858f-435f-ac11-fe5b1d057567" />
+
+### Tying a key to one machine
+
+An entry in the allow list can name a machine:
+
+```json
+{ "key": "some-long-random-key", "machine": "the machine ID the client sends", "note": "optional" }
+```
+
+If `machine` is empty, the key works on any machine.
+
+### Running it somewhere else
+
+The server uses plain HTTP so it works on your own machine with no setup. If you run it anywhere else, put HTTPS in front of it.
+
+## What it does well
+
+- The shader source is not in the package, so sharing the package does not share the shader.
+- You can take access away. Remove a key and the next request from it is refused.
+- Nobody can patch the check out of the client, because the check is not in the client.
+- You update the shader in one place and everyone gets the new one on their next request.
+
+## Where it falls short
+
+On its own this only stops casual copying. These are the main problems, with the general idea of what helps for each.
+
+- The C# can be read. C# decompiles back to almost the original code, so anyone can see how the script talks to the server and write their own client. Making the client harder to read and change helps, but it only raises the skill needed.
+- The source still reaches the user's machine. The server only controls who it sends the source to. Once it arrives, it is on a computer the user controls. Nothing fully fixes this. What you can do is make getting it out take real work.
+- Keys can be shared. The key and the machine ID are just text in a request, so they can be copied or passed to a friend. It helps to limit where and how often a key works, watch for sharing, and remove keys that get shared.
+- One copy is enough. Someone who copies the source once does not need the server again. Removing their key stops new requests, not the copy they already have. The best answer I know is to keep updating, so an old copy is worth less over time, and to watermark each copy. With a watermark you can tell whose copy leaked, revoke their access and, if possible, stop any further leaks of the updated work.
+- The server does not keep track of anything. There is no logging and no rate limit, so you cannot tell abuse from normal use. Logging requests and limiting how fast one key can ask covers most of that.
+
+## Why there is no C++ here
+
+This is meant to be a bare repo that shows the idea behind asset DRM. C# is the easy way to do that, because it works directly with Unity. C++ gets complex fast for what this repo is trying to show.
+
+For a published product I would recommend putting everything you can into C++ or onto the server. In a perfect world, everything would be very hard to even look through.
+
+## Why the allow list is a JSON file
+
+A real version would keep its keys in a database. This one uses a plain JSON file because it keeps the demo small. You can open it, read it and change a key by hand. There is nothing to install or set up, and the server stays on the Go standard library.
+
+If you build your own DRM from this example, use a real database for your keys, not my JSON file. The file is only here to keep the example easy to follow. With real users, keys get added and removed while the server is running and you want a record of who asked for what. A file you edit by hand does not hold up for that.
+
+## Why you need layers
+
+Good DRM is like an ogre. It has layers.
+
+Every fix above has its own weak spot, so no single one is enough. What works is stacking different kinds of protection, so each one covers what the one under it misses. Getting past one check takes an afternoon. Getting past several different ones takes a lot more skill and time.
+
+The server is the strongest part, because it is the only part the user cannot read or change. Anything that can be decided there should be.
+
+Every layer also costs something. It is one more thing that can break for a paying user, so each one has to be worth it.
+
+This repo is only the bottom layer. What you put on top of it is up to you.
+
+## What no DRM can do
+
+The graphics card has to run the shader, so a compiled version of it is always in the final build, and compiled code can be turned back into something readable. The goal is to make taking the shader cost more time than it is worth. Making it impossible is not on the table.
+
+## Status
+
+This is a demo and a proof of concept. It is here to learn from. Do not use it as it is to protect something you sell.
+
+## License
+
+CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0 International). You can use, share and change this as long as you give credit and do not use it commercially. The full text is in the LICENSE file.

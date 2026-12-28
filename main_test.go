@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-const demoSource = "Shader \"Test/Demo\" { SubShader { Pass { } } }"
+const demoSource = "Shader \"Temmie/DemoDRM\" { SubShader { Pass { } } }"
 
 func setup(t *testing.T, allow string) (*server, http.Handler) {
 	t.Helper()
@@ -151,12 +151,12 @@ func TestShippedFilesWorkTogether(t *testing.T) {
 	rec := httptest.NewRecorder()
 	s.handle(rec, httptest.NewRequest(http.MethodPost, "/shader", bytes.NewReader([]byte(body("Thisisakey", "any-machine", "Demo")))))
 	var out reply
-	if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil || !out.OK || !strings.HasPrefix(out.Source, "Shader \"ShaderDrmDemo/Rings\"") {
+	if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil || !out.OK || !strings.HasPrefix(out.Source, "Shader \"Temmie/DemoDRM\"") {
 		t.Fatalf("got %d %v %+v", rec.Code, err, reply{OK: out.OK, Reason: out.Reason, Name: out.Name})
 	}
 	rec = httptest.NewRecorder()
 	s.handle(rec, httptest.NewRequest(http.MethodPost, "/shader", bytes.NewReader([]byte(body("thisisakey", "any-machine", "Demo")))))
-	if rec.Code != http.StatusForbidden || strings.Contains(rec.Body.String(), "ShaderDrmDemo") {
+	if rec.Code != http.StatusForbidden || strings.Contains(rec.Body.String(), "Temmie/DemoDRM") {
 		t.Fatalf("a key that differs only in case got %d", rec.Code)
 	}
 }

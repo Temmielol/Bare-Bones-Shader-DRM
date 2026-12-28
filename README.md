@@ -4,6 +4,7 @@ A very simple DRM for Unity shaders. It is a Go server and a C# editor script.
 
 <img width="831" height="507" alt="The Shader DRM window next to a material showing the demo shader" src="https://github.com/user-attachments/assets/3c8737c0-e50d-4ca9-b9da-8bb19a0a03fe" />
 <img width="486" height="113" alt="DRM2" src="https://github.com/user-attachments/assets/8b5eb459-858f-435f-ac11-fe5b1d057567" />
+
 The shader is not in the package you give people. It stays on the server. Go makes the decisions, and C# only does what the server allowed, using the source the server sent.
 
 This is close to how my own shader DRM started out. It is an old approach and it is not what I use now. I am posting it because it shows the basic logic clearly, including the places where it is weak.
